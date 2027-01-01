@@ -6,6 +6,7 @@
 - **Automatic** counts to Rose Monday too, between New Year's Eve and Easter. To go straight to Easter, switch
   Automatic off and choose Easter Sunday.
 - New picture: a carnival mask with feathers, streamers and confetti.
+- On a tile of one column with the picture as background, the date is as bright as the words, readable on any picture.
 
 ## 1.3.1
 - The pictures come from this version's release instead of the main branch, so a screen shows the pictures of the

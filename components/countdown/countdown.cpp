@@ -268,6 +268,7 @@ class CountdownTile : public tessera::Tile {
           lv_obj_set_style_bg_grad_dir(veil_, LV_GRAD_DIR_VER, 0);
           lv_obj_set_style_bg_main_opa(veil_, LV_OPA_60, 0);
           lv_obj_set_style_bg_grad_opa(veil_, LV_OPA_60, 0);
+          even_ = true;
         }
         // The words go into the veil, whose corner lies at the tile's padding.
         holder_ = veil_;
@@ -417,7 +418,8 @@ class CountdownTile : public tessera::Tile {
     const bool veiled = layout_ == Layout::BACKGROUND;
     ui::set_color(number_, veiled ? theme::INSTRUMENT_INK : theme::INK);
     ui::set_color(words_, veiled ? theme::INSTRUMENT_INK : theme::INK_SOFT);
-    ui::set_color(date_, veiled ? theme::INSTRUMENT_MUTED : theme::MUTED);
+    // The even veil of a one-column tile lets more of the picture through: the muted ink is too faint on a bright one.
+    ui::set_color(date_, !veiled ? theme::MUTED : even_ ? theme::INSTRUMENT_INK : theme::INSTRUMENT_MUTED);
     on_tick(tessera::epoch());
   }
 
@@ -493,6 +495,7 @@ class CountdownTile : public tessera::Tile {
   char unit_ = 'd';  // d days, w weeks, a working days, f Fridays, y years and months
   char what_[65]{}, entity_[96]{}, entity_name_[65]{}, motif_[16]{};
   int ox_ = 0, oy_ = 0;  // where the tile's corner lies in the labels' holder
+  bool even_ = false;     // the veil covers the whole tile evenly (one column)
   lv_obj_t *holder_{};    // the veil holding the labels, else none (the tile)
   lv_obj_t *place_{}, *veil_{}, *number_{}, *words_{}, *date_{};
 };
