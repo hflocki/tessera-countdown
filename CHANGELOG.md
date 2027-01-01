@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+- New under **Count down to**: Rose Monday (Rosenmontag), the height of carnival. Its date moves with Easter, 48 days
+  before Easter Sunday, and the screen works it out for every year.
+- **Automatic** counts to Rose Monday too, between New Year's Eve and Easter. To go straight to Easter, switch
+  Automatic off and choose Easter Sunday.
+- New picture: a carnival mask with feathers, streamers and confetti.
+
 ## 1.3.1
 - The pictures come from this version's release instead of the main branch, so a screen shows the pictures of the
   version it runs.

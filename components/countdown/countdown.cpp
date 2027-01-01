@@ -44,6 +44,9 @@ static int32_t easter(int y) {
   return civil(y, month, day);
 }
 
+// Rose Monday (Shrove Monday, the height of carnival): 48 days before Easter Sunday, two before Ash Wednesday.
+static int32_t carnival(int y) { return easter(y) - 48; }
+
 // The first Sunday of Advent: four Sundays before Christmas, the fourth the Sunday on or before 24 December.
 static int32_t advent(int y) {
   const int32_t eve = civil(y, 12, 24);
@@ -114,12 +117,13 @@ static bool parse_state(const std::string &s, int32_t &day, uint32_t &at, int &m
 
 // ---- What to count down to ----------------------------------------------------------------------------------------
 
-enum class Kind : uint8_t { CHRISTMAS, NEW_YEARS_EVE, EASTER, ADVENT, HALLOWEEN, SUMMER, DATE, ENTITY, NONE };
+enum class Kind : uint8_t { CHRISTMAS, NEW_YEARS_EVE, CARNIVAL, EASTER, ADVENT, HALLOWEEN, SUMMER, DATE, ENTITY, NONE };
 
 // The kinds a person can choose, by their value in the manifest.
 static Kind kind_of(const char *v) {
   if (strcmp(v, "christmas") == 0) return Kind::CHRISTMAS;
   if (strcmp(v, "new_years_eve") == 0) return Kind::NEW_YEARS_EVE;
+  if (strcmp(v, "carnival") == 0) return Kind::CARNIVAL;
   if (strcmp(v, "easter") == 0) return Kind::EASTER;
   if (strcmp(v, "advent") == 0) return Kind::ADVENT;
   if (strcmp(v, "halloween") == 0) return Kind::HALLOWEEN;
@@ -134,6 +138,7 @@ static const char *key_of(Kind k) {
   switch (k) {
     case Kind::CHRISTMAS: return "christmas";
     case Kind::NEW_YEARS_EVE: return "new_years_eve";
+    case Kind::CARNIVAL: return "carnival";
     case Kind::EASTER: return "easter";
     case Kind::ADVENT: return "advent";
     case Kind::HALLOWEEN: return "halloween";
@@ -147,6 +152,7 @@ static int32_t holiday(Kind k, int32_t today, int year) {
   switch (k) {
     case Kind::CHRISTMAS: return next_yearly(today, year, 12, 24);
     case Kind::NEW_YEARS_EVE: return next_yearly(today, year, 12, 31);
+    case Kind::CARNIVAL: return next_of(today, year, carnival);
     case Kind::EASTER: return next_of(today, year, easter);
     case Kind::ADVENT: return next_of(today, year, advent);
     case Kind::HALLOWEEN: return next_yearly(today, year, 10, 31);
@@ -160,6 +166,7 @@ static const char *motif_of(Kind k, int32_t day) {
   switch (k) {
     case Kind::CHRISTMAS: return "christmas";
     case Kind::NEW_YEARS_EVE: return "new_year";
+    case Kind::CARNIVAL: return "carnival";
     case Kind::EASTER: return "easter";
     case Kind::ADVENT: return "advent";
     case Kind::HALLOWEEN: return "halloween";
@@ -205,7 +212,7 @@ class CountdownTile : public tessera::Tile {
     height_ = c.height;
     const char *event = c.options["event"] | "christmas";
     kind_ = kind_of(event);
-    // Automatic: the nearest of the three holidays.
+    // Automatic: the nearest of the four holidays.
     auto_ = c.options["auto"] | true;
     has_date_ = parse_date(c.options["date"] | "", year_, month_, day_);
     snprintf(what_, sizeof what_, "%s", c.options["what"] | "");
@@ -325,7 +332,7 @@ class CountdownTile : public tessera::Tile {
     bool known = true;
     if (auto_) {
       day = INT32_MAX;
-      for (Kind k : {Kind::CHRISTMAS, Kind::NEW_YEARS_EVE, Kind::EASTER}) {
+      for (Kind k : {Kind::CHRISTMAS, Kind::NEW_YEARS_EVE, Kind::CARNIVAL, Kind::EASTER}) {
         const int32_t d = holiday(k, today, lt.year);
         if (d < day) day = d, kind = k;
       }

@@ -3,7 +3,7 @@
 Each scene is drawn on a stage of 1200 x 1200 that sits right of the middle of a wider picture, so its subject stays
 in view where the tile lays the number over the left part.
 
-The tile shows them through the Tessera app, which fetches them from this repository's main branch
+The tile shows them through the Tessera app, which fetches them from this repository's release
 (raw.githubusercontent.com). Run it again after a change: python3 motifs/draw.py (needs Pillow).
 """
 import math
@@ -182,6 +182,66 @@ def new_year():
                     d.rectangle([wx, wy, wx + 14, wy + 20], fill=(255, 210, 120))
         x += w + 6
     save(img, 'new_year')
+
+
+def oval(d, x, y, r, a, color):
+    # A smooth ellipse, twice as long as wide, turned by the angle a.
+    pts = []
+    for i in range(120):
+        t = i / 120 * 2 * math.pi
+        px, py = r * math.cos(t), r * 0.5 * math.sin(t)
+        pts.append((x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a)))
+    d.polygon(pts, fill=color)
+
+
+def carnival():
+    # A half mask with feathers among streamers and confetti.
+    rnd = random.Random(9)
+    img = gradient((70, 30, 120), (190, 50, 120))
+    glow(img, (600, 620), 420, (255, 170, 120), 0.4)
+    d = stage(img)
+    colors = [(255, 90, 120), (90, 190, 255), (255, 210, 70), (120, 220, 130), (255, 150, 60), (255, 255, 255)]
+    for _ in range(150):
+        x, y = rnd.uniform(-X0, W - X0), rnd.uniform(0, S)
+        r, a, c = rnd.uniform(9, 17), rnd.uniform(0, math.pi), rnd.choice(colors)
+        if rnd.random() < 0.5:
+            circle(d, x, y, r * 0.8, c)
+        else:
+            d.polygon([(x + r * 1.4 * math.cos(a + t), y + r * 1.4 * math.sin(a + t)) for t in (0.5, 2.64, 3.64, 5.78)],
+                      fill=c)
+    # Streamers: curling ribbons that hang from the top edge.
+    for x, length, c in ((-300, 620, colors[2]), (-60, 420, colors[1]), (130, 560, colors[3]), (1080, 600, colors[1]),
+                         (1260, 440, colors[2])):
+        for i in range(160):
+            t = i / 159
+            circle(d, x + 46 * math.sin(t * length / 42), -20 + t * length, 13, c)
+    # The feathers behind the mask, a fan from its top.
+    for a, n, c in ((-142, 400, colors[1]), (-38, 400, colors[1]), (-124, 470, colors[3]), (-56, 470, colors[3]),
+                    (-107, 520, colors[4]), (-73, 520, colors[4]), (-90, 550, colors[0])):
+        r = math.radians(a)
+        cx, cy = 600 + n / 2 * math.cos(r), 620 + n / 2 * math.sin(r)
+        oval(d, cx, cy, n / 2, r, c)
+        d.line([(600, 620), (600 + n * 0.9 * math.cos(r), 620 + n * 0.9 * math.sin(r))], fill=(255, 255, 255), width=7)
+    # The mask: two rounded halves with swept corners, its rim, then the eyes.
+    def half(grow, color):
+        for s in (-1, 1):
+            d.polygon([(600, 590 - grow), (600 + s * 200, 540 - grow), (600 + s * (430 + grow), 470 - grow),
+                       (600 + s * (390 + grow), 700), (600 + s * 290, 830 + grow), (600 + s * 130, 830 + grow),
+                       (600, 730 + grow)], fill=color)
+            d.ellipse([600 + s * 215 - 185 - grow, 690 - 155 - grow, 600 + s * 215 + 185 + grow, 690 + 155 + grow],
+                      fill=color)
+    half(20, (255, 214, 80))
+    half(0, (120, 40, 170))
+    for s in (-1, 1):
+        ex, ey, tilt = 600 + s * 205, 690, -0.16 * s
+        oval(d, ex, ey, 142, tilt, (255, 214, 80))
+        oval(d, ex, ey, 116, tilt, (40, 16, 64))
+        for i in range(4):
+            circle(d, 600 + s * (110 + i * 75), 800 + (14 if i in (1, 2) else -6), 13, (255, 214, 80))
+    circle(d, 600, 600, 46, (255, 214, 80))
+    circle(d, 600, 600, 32, (230, 50, 80))
+    circle(d, 590, 590, 9, (255, 220, 220))
+    save(img, 'carnival')
 
 
 def egg(d, x, y, w, h, base, stripe, dots):
@@ -456,7 +516,7 @@ def camper():
 
 
 if __name__ == '__main__':
-    for draw in (christmas, advent, new_year, easter, spring, summer, autumn, halloween, winter, birthday, travel,
-                 retirement, camper):
+    for draw in (christmas, advent, new_year, carnival, easter, spring, summer, autumn, halloween, winter, birthday,
+                 travel, retirement, camper):
         draw()
     print('motifs drawn in', HERE)

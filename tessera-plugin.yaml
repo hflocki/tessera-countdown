@@ -1,8 +1,8 @@
-# Days until a day that matters, with a picture of its season: Christmas, New Year's Eve, Easter and more, a date of
+# Days until a day that matters, with a picture of its season: Christmas, New Year's Eve, Rose Monday, Easter and more, a date of
 # your own, or the next event of a calendar or the date of an entity. Every field is explained in docs/MANIFEST.md of
 # tessera-plugins.
 id: countdown
-version: 1.3.1
+version: 1.4.0
 # 0.10: pictures on a tile; 0.15: a tile's option of kind entity; 0.27: the instrument's roles for the veil.
 api: "0.27"
 icon: calendar
@@ -41,6 +41,7 @@ tiles:
         choices:
           - { value: christmas, label: event_christmas }
           - { value: new_years_eve, label: event_new_years_eve }
+          - { value: carnival, label: event_carnival }
           - { value: easter, label: event_easter }
           - { value: advent, label: event_advent }
           - { value: halloween, label: event_halloween }
@@ -81,6 +82,7 @@ tiles:
           - { value: christmas, label: motif_christmas }
           - { value: advent, label: motif_advent }
           - { value: new_year, label: motif_new_year }
+          - { value: carnival, label: motif_carnival }
           - { value: easter, label: motif_easter }
           - { value: spring, label: motif_spring }
           - { value: summer, label: motif_summer }

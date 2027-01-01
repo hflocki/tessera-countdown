@@ -24,6 +24,10 @@ tiles:
     name: Retirement
     options: { auto: false, event: date, date: "2045-03-01", what: Retirement, unit: years, motif: retirement }
     sizes: [2x1]
+  - tile: countdown
+    name: Rose Monday
+    options: { auto: false, event: carnival }
+    sizes: [2x1, 2x2]
 
 states:
   calendar.family:
@@ -31,16 +35,17 @@ states:
     attributes: { friendly_name: Family, message: Summer holidays, start_time: "{now+20d}" }
 
 pictures:
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/christmas.png": motifs/christmas.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/advent.png": motifs/advent.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/new_year.png": motifs/new_year.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/easter.png": motifs/easter.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/spring.png": motifs/spring.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/summer.png": motifs/summer.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/autumn.png": motifs/autumn.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/halloween.png": motifs/halloween.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/winter.png": motifs/winter.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/birthday.png": motifs/birthday.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/travel.png": motifs/travel.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/retirement.png": motifs/retirement.png
-  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.3.1/motifs/camper.png": motifs/camper.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/christmas.png": motifs/christmas.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/advent.png": motifs/advent.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/new_year.png": motifs/new_year.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/carnival.png": motifs/carnival.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/easter.png": motifs/easter.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/spring.png": motifs/spring.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/summer.png": motifs/summer.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/autumn.png": motifs/autumn.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/halloween.png": motifs/halloween.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/winter.png": motifs/winter.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/birthday.png": motifs/birthday.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/travel.png": motifs/travel.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/retirement.png": motifs/retirement.png
+  "https://raw.githubusercontent.com/hflocki/tessera-countdown/1.4.0/motifs/camper.png": motifs/camper.png
